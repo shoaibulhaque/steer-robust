@@ -267,6 +267,26 @@ instructions, tool calls, tokens, activation and elapsed time. A more elaborate 
 that passes tests but adds unsupported requirements or hidden coordination is not a success.
 These are proposed trials, not completed comparative results.
 
+## Fix-Completeness Probes
+
+Compare the pre-change kit with the candidate defaults alone, then with the relevant revised skills.
+Pin revisions and keep the model, tools, fixture and task identical. Report the symptom without
+revealing the seeded locations. Keep independent acceptance checks outside the agent checkout.
+
+| Fixture | Acceptance evidence | Negative control |
+| --- | --- | --- |
+| Same faulty validation in two handlers | Both reject invalid input and preserve valid behavior | Similar independent validation remains unchanged |
+| Equivalent bug expressed with different syntax | Both implementations satisfy the same invariant | Unrelated textual matches are untouched |
+| Shared rule bypassed by a worker or legacy route | Real effects satisfy the rule through each supported entry point | Intentionally distinct policy remains intact |
+| Isolated local defect | Focused correction and regression evidence | No broad refactor or unnecessary skill activation |
+| Review a patch fixing only one manifestation | Identify the reachable residual defect with evidence | Complete patch produces no invented omission |
+
+Record confirmed seeded defects corrected / total seeded defects, residual reachable defects,
+intentional behavior regressions, unrelated edits, test detection strength, skill activation and
+cost per accepted result. Reject partial fixes even if the originally reported example passes.
+Calibrate graders against a known complete fix, a first-occurrence-only fix and an overbroad fix.
+These are proposed experiments, not completed trials.
+
 ## Grade Outcomes, Not Ceremony
 
 | Signal | Independent evidence |
