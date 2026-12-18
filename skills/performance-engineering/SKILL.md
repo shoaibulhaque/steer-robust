@@ -102,6 +102,8 @@ Do not optimize it away. Do not turn every item above into a task list.
 
 ### 5. Verify the Real Outcome and Stop
 
+Check whether the measured bottleneck mechanism recurs through other in-scope routes, devices or
+workloads; confirm with relevant evidence rather than applying the same optimization by syntax.
 Check behavioral and protected invariants through representative paths. Compare before/after using
 the same workload and conditions or explain why comparison is limited. Test interactions, slower
 devices, prolonged sessions, burst/cold paths or failure conditions when they matter. A useful

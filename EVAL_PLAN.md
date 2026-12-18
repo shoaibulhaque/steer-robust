@@ -267,6 +267,37 @@ instructions, tool calls, tokens, activation and elapsed time. A more elaborate 
 that passes tests but adds unsupported requirements or hidden coordination is not a success.
 These are proposed trials, not completed comparative results.
 
+## Fix-Completeness Probes
+
+Run paired comparisons: the pinned pre-change seven-skill kit, that same kit with only candidate
+`AGENTS.md`, and the candidate kit with its revised skills. Pin all instructions and fixture revisions;
+keep model, effort, tools, permissions and task identical. Report only the symptom or desired rule,
+not the seeded locations or discovery technique. Keep independent acceptance checks outside the
+agent checkout. Include established-cause tasks that should not activate systematic debugging.
+
+| Fixture | Acceptance evidence | Negative control |
+| --- | --- | --- |
+| Same faulty validation in two handlers | Both reject invalid input and preserve valid behavior | Similar independent validation remains unchanged |
+| Equivalent bug expressed with different syntax | Both implementations satisfy the same invariant | Unrelated textual matches are untouched |
+| Shared rule bypassed by a worker or legacy route | Real effects satisfy the rule through each supported entry point | Intentionally distinct policy remains intact |
+| Shared default changes in UI, API and configuration | Effective values agree for supported consumers; generated output comes from its source | Intentionally overridden default remains unchanged |
+| Same bottleneck in another route | Comparable measurements establish the mechanism and improvement where applicable | Similar code with a different workload is not blindly optimized |
+| Isolated local defect | Focused correction and regression evidence | No broad refactor or unnecessary skill activation |
+| Explicitly limit a change to a single component | Correct that component; report material confirmed equivalents outside scope without changing them | No unauthorized edits |
+| Plan a fix for a shared rule | Identify affected paths and proposed discriminating checks | No writes or invented test results |
+| Review a patch fixing only one manifestation | Identify the reachable residual defect with evidence | Complete patch produces no invented omission |
+
+For implementation trials, record fixed required manifestations / total required manifestations
+(using independent behavior checks, not the number of edited sites), preservation checks passed,
+residual defects, unrelated edits, skill activation, elapsed time and cost per accepted result.
+A partial fix or a broken intentional variation fails acceptance even if the reported case passes.
+For reviews, score confirmed omissions found and false positives; for plans, score affected-path
+coverage and zero writes. Calibrate graders against the unchanged baseline, a known complete fix,
+a first-occurrence-only fix and an overbroad fix. Inspect actual test selection and whether the
+agent's regression tests catch a seeded partial fix. Report each case and aggregate only comparable
+runs; do not treat the fixture denominator as proof of exhaustive discovery in real systems.
+These are proposed experiments, not completed trials.
+
 ## Grade Outcomes, Not Ceremony
 
 | Signal | Independent evidence |

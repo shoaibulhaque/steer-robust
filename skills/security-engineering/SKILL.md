@@ -129,7 +129,9 @@ do not require a ceremonial confirmation before every report.
 
 A review-only request does not authorize edits. When fixes are authorized:
 
-- Fix coherent findings; preserve legitimate behavior.
+- Fix coherent findings at their responsible enforcement boundaries. Trace the same violated
+  security invariant through other in-scope entry points and alternate enforcement paths; do not
+  assume fixing one handler protects another. Preserve legitimate behavior and scope.
 - Use the applicable testing workflow, including rejected, unauthorized, and cross-tenant cases.
 - Verify both the protection and its connection: the real entry point must reach the check.
 - Recheck the affected evidence after the fix.

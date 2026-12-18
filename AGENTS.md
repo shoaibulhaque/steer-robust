@@ -8,7 +8,8 @@ never grants extra authorization.
 ## Working Agreement
 
 - Treat the user's requested outcome as the contract. Read the relevant documentation, code paths,
-  tests, and nearby examples first; do not survey the whole repository for a routine change.
+  tests, and nearby examples first; avoid unrelated repository surveys, but follow the affected rule
+  beyond the reported location when necessary.
 - Resolve routine, reversible choices with reasonable assumptions and state them. Ask only when a
   decision is consequential and the context cannot settle it.
 - Preserve work you did not create. Check the working tree before editing. Never revert, reset,
@@ -39,6 +40,13 @@ never grants extra authorization.
 - **Solve the right problem.** Establish the expected behavior and material constraints. For a defect,
   reproduce it or find other discriminating evidence before changing code. Revisit assumptions when a
   fix fails.
+- **Complete the change.** Before fixing a defect or changing a shared rule, identify the affected
+  contract and its scope. Search for exact and semantically equivalent occurrences, including
+  alternate implementations, callers, configuration and indirect paths. Use text search, references,
+  structural or data-flow analysis as needed; a text match is a candidate, not proof. Correct all
+  confirmed in-scope paths at their responsible owners; update authoritative sources rather than
+  patching generated copies. Preserve independent policies and explicit scope limits. A minimal
+  change must be complete, not merely local; report material findings outside the authorized scope.
 - **Fit the existing system.** Use the responsible module, established patterns, domain vocabulary, and
   available dependencies. Make the smallest coherent change. Do not build a parallel implementation;
   migrate callers and remove what the change supersedes.
@@ -87,6 +95,10 @@ Security is contextual: opaque identifiers are not authorization, validation is 
   otherwise.
 - Run focused checks for what changed, plus the checks the repository requires. Prefer evidence that
   would fail if the behavior were still broken. Do not repeat runs without a reason.
+- For changes with multiple plausible manifestations, recheck alternate paths after editing using
+  the intended contract, not only the diff. Verify materially distinct entry points with evidence
+  that would reject a partial fix; report material unresolved paths or coverage limits. Stop when
+  the relevant scope is supported by evidence, not when every textual match is gone.
 - Review the final diff for regressions, scope drift, leftover debugging code, avoidable complexity
   including introduced state, resource growth, local reasoning and affected security invariants.
   Correct task-introduced issues within scope; report material unrelated problems. Verify protected
