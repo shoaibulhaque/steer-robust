@@ -101,17 +101,21 @@ invalid combinations. A state-machine library is not required to do this.
 
 ### Phase 4: Implementation
 
-1. **Create a failing test.** Reproduce the explained failure with the simplest automated test, using the
-   project's testing workflow. If no framework exists, use a one-off script.
-2. **Implement a single fix.** Correct the root cause at its owner. Make one coherent correction across confirmed affected paths. No "while I'm here"
-   improvements or bundled refactoring. Preserve compatibility and failure semantics: a remote timeout
-   can follow a successful effect, so do not blindly repeat the operation.
-3. **Verify the fix.** The new test passes, the formerly failing case works, other tests still pass, and
-   the original issue is resolved. Trace the scope of the proven faulty assumption through callers, alternate implementations and
-   indirect effects. Check for residual manifestations after correction; similar syntax alone does
-   not justify changing every match. Distinguish independent policies and report inaccessible paths.
-4. **Clean up.** Remove task-created workarounds and temporary diagnostics. Preserve pre-existing edits.
-5. **If the fix does not work,** stop and return to Phase 1 with the new information.
+1. **Establish the correction scope.** Trace the proven faulty assumption through callers, alternate
+   implementations and indirect effects before editing. Confirm candidates using the actual contract;
+   distinguish independent policies and inaccessible paths. Revisit the causal model if a similar
+   symptom has a different cause.
+2. **Create a failing test.** Reproduce the explained failure with the simplest automated test, using
+   the project's testing workflow. Include materially distinct affected paths where necessary; if no
+   framework exists, use a one-off script.
+3. **Implement a coherent fix.** Correct the cause at its responsible owner or owners. A single
+   causal correction may span files; do not bundle unrelated fixes. Preserve compatibility and
+   failure semantics: a remote timeout can follow a successful effect, so do not blindly retry.
+4. **Verify the fix.** Check that the original and other confirmed manifestations are corrected,
+   affected existing tests pass, and relevant alternate paths no longer violate the contract.
+   Report unresolved evidence rather than claiming exhaustive coverage.
+5. **Clean up.** Remove task-created workarounds and temporary diagnostics. Preserve pre-existing edits.
+6. **If the fix does not work,** stop and return to Phase 1 with the new information.
 
 **Repeated failed fixes are a signal to revise the causal model.** If attempts reveal shared state or
 coupling, reconsider the design; if they reveal missing evidence, improve the probe. Raise a
@@ -122,7 +126,7 @@ of attempts. Stop when the evidence supports a correction or the needed observat
 
 - "Quick fix for now, investigate later."
 - "Just try changing X and see if it works."
-- Several changes made at once, then tests run.
+- Unrelated causal changes made at once, then tests run.
 - "It's probably X" without a test that could contradict it.
 - Proposing fixes before tracing the data flow.
 - Adding waits, retries, or guards without evidence of the mechanism.
@@ -157,7 +161,7 @@ not working. Return to Phase 1 and gather evidence.
 | 1. Root cause | Read errors, reproduce, check changes, find the failing boundary | You know where and why it fails, or the exact missing observation |
 | 2. Pattern | Find a working example, compare, list differences | Relevant differences and assumptions are explicit |
 | 3. Hypothesis | One hypothesis, minimal test | Evidence supports one cause without contradiction |
-| 4. Implementation | Failing test, single fix, verify | The fix and affected behavior have verification |
+| 4. Implementation | Scope, failing tests, coherent fix, residual-path checks | The fix and affected behavior have verification |
 
 ## When the Cause Is External or Unresolved
 
