@@ -54,7 +54,8 @@ Trace each changed path with concrete inputs. Prioritize:
    touches them. A dedicated security review is a separate request.
 5. **Completeness:** callers not migrated, old paths left reachable, equivalent defects surviving
    outside the diff, missing docs or generated output the repository requires. Trace the relevant
-   invariant across alternate paths; distinguish confirmed omissions from unrelated defects.
+   invariant or changed contract across alternate paths, including unchanged code that can bypass
+   the fix; distinguish confirmed omissions from independent behavior and out-of-scope defects.
 
 Confirm each candidate defect by tracing a feasible trigger. Drop it if counterevidence shows the path
 is unreachable or already protected.
@@ -107,6 +108,8 @@ could, it does not support the claim.
   failure, or a command that never ran proves nothing.
 - For a local contract, check observable outputs and affected effects. Do not require a production
   replica for pure logic, and do not accept remote delivery proven only by a local fake.
+- For a multi-path change, ask whether the evidence would reject a patch that fixes only the
+  reported entry point or accidentally changes a separate policy. Name material untested paths.
 - Check that expectations are independent of the implementation. A test that recomputes the same
   formula cannot verify it; a mocked call cannot prove a durable write.
 - When assertion strength is uncertain, try a representative wrong implementation in an isolated copy,
