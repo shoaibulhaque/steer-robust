@@ -39,6 +39,11 @@ never grants extra authorization.
 - **Solve the right problem.** Establish the expected behavior and material constraints. For a defect,
   reproduce it or find other discriminating evidence before changing code. Revisit assumptions when a
   fix fails.
+- **Complete the correction.** For a defect or changed shared rule, identify the violated invariant
+  and its relevant scope. Search for exact and equivalent faulty paths, including callers, alternate
+  implementations and indirect effects, using proportionate text, symbol, structural or data-flow
+  analysis. Correct confirmed in-scope occurrences; preserve intentional differences. A minimal
+  change must be complete, not merely local. Avoid unrelated cleanup or blanket replacements.
 - **Fit the existing system.** Use the responsible module, established patterns, domain vocabulary, and
   available dependencies. Make the smallest coherent change. Do not build a parallel implementation;
   migrate callers and remove what the change supersedes.
@@ -87,6 +92,8 @@ Security is contextual: opaque identifiers are not authorization, validation is 
   otherwise.
 - Run focused checks for what changed, plus the checks the repository requires. Prefer evidence that
   would fail if the behavior were still broken. Do not repeat runs without a reason.
+- For a defect with multiple plausible manifestations, recheck the affected paths after the fix;
+  use discriminating tests across materially distinct boundaries and report unresolved coverage.
 - Review the final diff for regressions, scope drift, leftover debugging code, avoidable complexity
   including introduced state, resource growth, local reasoning and affected security invariants.
   Correct task-introduced issues within scope; report material unrelated problems. Verify protected
