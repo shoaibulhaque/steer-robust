@@ -52,8 +52,9 @@ Trace each changed path with concrete inputs. Prioritize:
    for the consumers the repository supports.
 4. **Trust boundaries:** authorization, input validation, secrets, and injection where the change
    touches them. A dedicated security review is a separate request.
-5. **Completeness:** callers not migrated, old paths left reachable, missing docs or generated output
-   the repository requires.
+5. **Completeness:** callers not migrated, old paths left reachable, equivalent defects surviving
+   outside the diff, missing docs or generated output the repository requires. Trace the relevant
+   invariant across alternate paths; distinguish confirmed omissions from unrelated defects.
 
 Confirm each candidate defect by tracing a feasible trigger. Drop it if counterevidence shows the path
 is unreachable or already protected.
