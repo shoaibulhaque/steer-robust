@@ -103,12 +103,13 @@ invalid combinations. A state-machine library is not required to do this.
 
 1. **Create a failing test.** Reproduce the explained failure with the simplest automated test, using the
    project's testing workflow. If no framework exists, use a one-off script.
-2. **Implement a single fix.** Correct the root cause at its owner. Make one change. No "while I'm here"
+2. **Implement a single fix.** Correct the root cause at its owner. Make one coherent correction across confirmed affected paths. No "while I'm here"
    improvements or bundled refactoring. Preserve compatibility and failure semantics: a remote timeout
    can follow a successful effect, so do not blindly repeat the operation.
 3. **Verify the fix.** The new test passes, the formerly failing case works, other tests still pass, and
-   the original issue is resolved. Search related paths for the same proven faulty assumption; similar
-   syntax alone does not justify changing every match.
+   the original issue is resolved. Trace the scope of the proven faulty assumption through callers, alternate implementations and
+   indirect effects. Check for residual manifestations after correction; similar syntax alone does
+   not justify changing every match. Distinguish independent policies and report inaccessible paths.
 4. **Clean up.** Remove task-created workarounds and temporary diagnostics. Preserve pre-existing edits.
 5. **If the fix does not work,** stop and return to Phase 1 with the new information.
 
