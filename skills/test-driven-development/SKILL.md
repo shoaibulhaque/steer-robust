@@ -152,6 +152,11 @@ refactor; do not add a new test per extracted helper.
 
 ### Repeat
 
+For a recurring defect or shared invariant, include discriminating cases for materially distinct
+entry points or implementations. A test of one caller does not prove another caller is protected;
+use parameterized cases or a shared boundary test where they genuinely exercise the relevant paths.
+Preserve intentional differences and avoid redundant tests.
+
 Write the next failing test for the next case. Vary data only when another example distinguishes the
 real rule. Before completion, run the checks the repository requires.
 
