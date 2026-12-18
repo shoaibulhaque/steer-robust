@@ -50,8 +50,10 @@ For behavior involving a meaningful invariant, identify an independent expected 
 boundary that can observe it. Before implementing a shared rule or recurring defect, identify
 materially distinct entry points and implementations that need regression evidence. A test of one
 caller does not prove another caller is protected; choose cases that would fail on a partial fix.
-Use parameterization or a shared boundary test only if it exercises the relevant paths. For a lifecycle, select legal and illegal transitions and verify
-both the returned result and retained state/effects. Where order matters, use a discriminating
+Use parameterization or a shared boundary test only if it exercises the relevant paths.
+
+For a lifecycle, select legal and illegal transitions and verify both the returned result and retained
+state/effects. Where order matters, use a discriminating
 sequence (including duplicate or concurrent operations when relevant); a single happy-path case
 cannot establish a sequence invariant. A property-based or stateful test may help when examples
 miss material combinations; do not require a new testing library.
