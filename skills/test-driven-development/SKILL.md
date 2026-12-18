@@ -47,7 +47,10 @@ every route. Test granularity follows the requirement; test-first discipline rem
 ## Invariants, Sequences and Resource Contracts
 
 For behavior involving a meaningful invariant, identify an independent expected property and a
-boundary that can observe it. For a lifecycle, select legal and illegal transitions and verify
+boundary that can observe it. Before implementing a shared rule or recurring defect, identify
+materially distinct entry points and implementations that need regression evidence. A test of one
+caller does not prove another caller is protected; choose cases that would fail on a partial fix.
+Use parameterization or a shared boundary test only if it exercises the relevant paths. For a lifecycle, select legal and illegal transitions and verify
 both the returned result and retained state/effects. Where order matters, use a discriminating
 sequence (including duplicate or concurrent operations when relevant); a single happy-path case
 cannot establish a sequence invariant. A property-based or stateful test may help when examples
@@ -152,13 +155,9 @@ refactor; do not add a new test per extracted helper.
 
 ### Repeat
 
-For a recurring defect or shared invariant, include discriminating cases for materially distinct
-entry points or implementations. A test of one caller does not prove another caller is protected;
-use parameterized cases or a shared boundary test where they genuinely exercise the relevant paths.
-Preserve intentional differences and avoid redundant tests.
-
 Write the next failing test for the next case. Vary data only when another example distinguishes the
-real rule. Before completion, run the checks the repository requires.
+real rule. Before completion, verify the relevant distinct paths and preserve intentional
+variations without redundant tests. Run the checks the repository requires.
 
 ## Good Tests
 
