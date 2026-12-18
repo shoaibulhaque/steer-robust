@@ -40,7 +40,7 @@ never grants extra authorization.
 - **Solve the right problem.** Establish the expected behavior and material constraints. For a defect,
   reproduce it or find other discriminating evidence before changing code. Revisit assumptions when a
   fix fails.
-- **Complete the change.** Before editing a defect or shared rule, identify the violated or changed
+- **Complete the change.** Before fixing a defect or changing a shared rule, identify the affected
   contract and its scope. Search for exact and semantically equivalent occurrences, including
   alternate implementations, callers, configuration and indirect paths. Use text search, references,
   structural or data-flow analysis as needed; a text match is a candidate, not proof. Correct all
@@ -96,7 +96,7 @@ Security is contextual: opaque identifiers are not authorization, validation is 
 - Run focused checks for what changed, plus the checks the repository requires. Prefer evidence that
   would fail if the behavior were still broken. Do not repeat runs without a reason.
 - For changes with multiple plausible manifestations, recheck alternate paths after editing using
-  the original contract, not only the diff. Verify materially distinct entry points with evidence
+  the intended contract, not only the diff. Verify materially distinct entry points with evidence
   that would reject a partial fix; report material unresolved paths or coverage limits. Stop when
   the relevant scope is supported by evidence, not when every textual match is gone.
 - Review the final diff for regressions, scope drift, leftover debugging code, avoidable complexity
